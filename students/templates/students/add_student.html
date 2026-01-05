@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Student</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f6f8fb; margin: 0; padding: 24px; }
+        .card { background: #fff; border-radius: 10px; padding: 20px; max-width: 420px; margin: 0 auto; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        h1 { margin-top: 0; font-size: 22px; }
+        label { display: block; margin: 12px 0 4px; font-weight: bold; }
+        input, select { width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 14px; }
+        button { margin-top: 16px; background: #2563eb; color: #fff; border: none; padding: 10px 14px; border-radius: 6px; font-weight: bold; cursor: pointer; }
+        .error { color: #b91c1c; margin-top: 12px; }
+        a { color: #2563eb; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Add Student</h1>
+        <form method="post">
+            {% csrf_token %}
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" required>
+
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required>
+
+            <label for="age">Age</label>
+            <input id="age" name="age" type="number" min="5" required>
+
+            <label for="course_id">Course</label>
+            <select id="course_id" name="course_id" required>
+                <option value="">Select course</option>
+                {% for course in courses %}
+                    <option value="{{ course.id }}">{{ course.course_name }}</option>
+                {% endfor %}
+            </select>
+
+            <button type="submit">Create</button>
+        </form>
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+        <p style="margin-top:12px;"><a href="{% url 'student-list' %}">Back to list</a></p>
+    </div>
+</body>
+</html>

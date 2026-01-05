@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Management</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f6f8fb; margin: 0; padding: 24px; }
+        header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+        h1 { margin: 0; font-size: 24px; }
+        a.button { background: #2563eb; color: #fff; padding: 10px 14px; border-radius: 6px; text-decoration: none; font-weight: bold; }
+        table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; }
+        th, td { padding: 12px 14px; border-bottom: 1px solid #e5e7eb; text-align: left; }
+        th { background: #eef2ff; font-size: 14px; }
+        tr:hover { background: #f9fafb; }
+        .muted { color: #6b7280; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Students</h1>
+        <a class="button" href="{% url 'add-student' %}">Add Student</a>
+    </header>
+    {% if students %}
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Age</th>
+                <th>Course</th>
+                <th>Created At</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for student in students %}
+            <tr>
+                <td>{{ student.name }}</td>
+                <td>{{ student.email }}</td>
+                <td>{{ student.age }}</td>
+                <td>{{ student.course_name }}</td>
+                <td class="muted">{{ student.created_at }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p>No students yet. Start by adding one.</p>
+    {% endif %}
+</body>
+</html>
